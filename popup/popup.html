@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShortsGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../icons/icon.svg" alt="" width="20" height="20"> ShortsGuard</div>
+    <label class="switch" title="Enable / disable">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <div id="perm" class="perm" hidden>
+    ShortsGuard needs access to youtube.com to run.
+    <button id="grant" type="button">Grant access</button>
+  </div>
+
+  <section class="stats">
+    <div><b id="today">0</b><span>blocked today</span></div>
+    <div><b id="total">0</b><span>all time</span></div>
+  </section>
+
+  <h2>Recently blocked</h2>
+  <ul id="recent"></ul>
+  <p id="empty" class="muted">Nothing blocked yet.</p>
+
+  <footer>
+    <span id="mode" class="muted"></span>
+    <a href="#" id="options">Options</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

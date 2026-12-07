@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ShortsGuard",
+  "version": "1.0.0",
+  "description": "Detects and auto-skips gambling YouTube Shorts, including disguised promos. Runs fully locally.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shortsguard@local",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "background": {
+    "scripts": ["src/ytparse.js", "src/background.js"],
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["src/detect.js", "src/selectors.js", "src/adapters/youtube.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "ShortsGuard",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "sites": [
+    "packdraw", "pack draw",
+    "duel", "duelbits",
+    "stake", "stake.us",
+    "rollbit", "roobet",
+    "bc.game",
+    "csgoempire", "csgo empire",
+    "csgoroll", "csgo roll",
+    "clash.gg",
+    "gamdom", "shuffle", "razed", "rainbet",
+    "hellcase", "key-drop", "keydrop",
+    "farmskins", "cases.gg",
+    "csgobig", "datdrop", "skinclub", "skin.club",
+    "hypedrop", "csgo500", "bloxflip", "wildcase", "csfail",
+    "metaspins", "jackbit", "chips.gg", "betfury", "1xbet", "mystake"
+  ],
+  "terms": [
+    "gambling", "gamble", "gambler",
+    "casino", "online casino",
+    "slots", "slot machine", "slot game", "bonus buy", "free spins",
+    "jackpot",
+    "case opening", "crate opening", "unboxing cases", "case battle", "case battles",
+    "betting", "sportsbook", "parlay",
+    "roulette", "blackjack", "baccarat",
+    "coinflip", "crash game", "plinko", "mines game",
+    "max win", "deposit bonus", "rakeback"
+  ],
+  "ambiguous": [
+    "duel", "stake", "dice", "crash", "shuffle", "razed", "big win", "spin", "bet", "cases", "upgrader"
+  ],
+  "affiliatePatterns": [
+    "\\buse (?:my )?code\\b",
+    "\\bpromo ?code\\b",
+    "\\bbonus code\\b",
+    "\\breferral\\b",
+    "\\baffiliate\\b",
+    "(?<!reddit\\.com)/r/[a-z0-9_-]{2,}",
+    "[?&](?:ref|r|aff|affid|code|promo)=[a-z0-9_-]+"
+  ],
+  "domainTlds": ["com", "gg", "io", "us", "bet", "net", "org", "game", "casino", "win", "cc", "co", "tv", "ag", "bz", "fun", "app"],
+  "starterChannels": [
+    "@stake", "@stakeus", "@packdraw", "@duelbits", "@rollbit", "@roobet",
+    "@csgoroll", "@csgoempire", "@hellcase", "@keydrop", "@gamdom", "@rainbet"
+  ]
+}

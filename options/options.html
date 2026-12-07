@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShortsGuard Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1><img src="../icons/icon.svg" alt="" width="26" height="26"> ShortsGuard</h1>
+  <p class="muted">Everything stays on this device. Changes clear the verdict cache, so Shorts get checked again with the new rules.</p>
+
+  <section>
+    <h2>General</h2>
+    <label class="check"><input type="checkbox" id="enabled"> Enabled</label>
+    <div class="field">
+      <label for="strictness">Strictness: <b id="strictnessLabel"></b></label>
+      <input type="range" id="strictness" min="0" max="2" step="1">
+      <div class="ticks"><span>Low</span><span>Medium</span><span>High</span></div>
+      <p class="muted" id="strictnessHelp"></p>
+    </div>
+    <label class="check"><input type="checkbox" id="debug"> Debug mode: log each Short's verdict, signals and timings to the page console (F12)</label>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <p class="muted">One entry per line. Matching is case-insensitive and whole-word. Dots, dashes and spaces inside a name are interchangeable, so <code>bc.game</code> also matches "bc game".</p>
+    <div class="grid">
+      <div class="field">
+        <label for="sites">Gambling sites</label>
+        <textarea id="sites" rows="14" spellcheck="false"></textarea>
+        <p class="muted">Also matched as domains: <code>name.com</code>, "name dot gg", …</p>
+      </div>
+      <div class="field">
+        <label for="terms">Terms</label>
+        <textarea id="terms" rows="14" spellcheck="false"></textarea>
+        <p class="muted">Any single match blocks.</p>
+      </div>
+      <div class="field">
+        <label for="ambiguous">Ambiguous terms</label>
+        <textarea id="ambiguous" rows="14" spellcheck="false"></textarea>
+        <p class="muted">Only block with a second signal: another term, a domain, an affiliate pattern, a paid-promotion label or a blocklisted channel.</p>
+      </div>
+      <div class="field">
+        <label for="affiliatePatterns">Affiliate patterns (regular expressions)</label>
+        <textarea id="affiliatePatterns" rows="14" spellcheck="false"></textarea>
+        <p class="muted">Weak signals: they back up an ambiguous term but never block alone.</p>
+      </div>
+      <div class="field">
+        <label for="domainTlds">Domain endings</label>
+        <textarea id="domainTlds" rows="6" spellcheck="false"></textarea>
+      </div>
+      <div class="field">
+        <label for="starterChannels">Bundled starter channels</label>
+        <textarea id="starterChannels" rows="6" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <button id="saveRules" class="primary" type="button">Save rules</button>
+      <button id="resetRules" type="button">Reset to defaults</button>
+      <button id="exportRules" type="button">Export rules.json</button>
+      <label class="filebtn">Import rules.json<input type="file" id="importRules" accept=".json,application/json"></label>
+      <span id="rulesStatus" class="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Channel blocklist</h2>
+    <p class="muted">One handle (<code>@name</code>) or channel ID per line. A channel is added on its own once 3 of its videos get flagged.</p>
+    <textarea id="blocklist" rows="10" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="saveBlocklist" class="primary" type="button">Save blocklist</button>
+      <button id="exportBlocklist" type="button">Export JSON</button>
+      <label class="filebtn">Import JSON<input type="file" id="importBlocklist" accept=".json,application/json"></label>
+      <span id="blocklistStatus" class="status"></span>
+    </div>
+    <p class="muted" id="autoInfo"></p>
+  </section>
+
+  <section>
+    <h2>Allowed</h2>
+    <div class="grid two">
+      <div class="field">
+        <label for="allowChannels">Allowed channels (never blocked)</label>
+        <textarea id="allowChannels" rows="6" spellcheck="false"></textarea>
+      </div>
+      <div class="field">
+        <label for="allowVideos">Allowed video IDs (from Undo)</label>
+        <textarea id="allowVideos" rows="6" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <button id="saveAllow" class="primary" type="button">Save allowlists</button>
+      <span id="allowStatus" class="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <div class="row">
+      <button id="clearCache" type="button">Clear verdict cache</button>
+      <button id="resetStats" type="button">Reset stats and history</button>
+      <span id="dataStatus" class="status"></span>
+    </div>
+  </section>
+</main>
+<script src="../src/detect.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
